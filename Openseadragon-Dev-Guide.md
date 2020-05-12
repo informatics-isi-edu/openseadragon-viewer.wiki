@@ -39,12 +39,14 @@ and add a listener in the other one :
 ### [Viewer folder](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer)
 - The `viewer.js` file is used:
   - for loading the images based on the file type of image i.e. `czi`, `tiff`, `jpg` etc.
-  - setting up the initial values of each channel for the scene.
-  - position of the annotation in the scene
+  - setting up the initial values of each channel for the scene.([channe folderl](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer/channel) is used)
+  - position of the annotation in the scene.([annotations folder](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer/annotation) is used to create the svg overlay)
   - osd specific actions like zoom in, zoom out, screenshot etc.
 
 ### Toolbar
-Each channel has different initial values and number of types(generated in viewer/channel)
+The toolbar folder handles:
+1. Channel List - ChanneList and channelItem are used to render and handle functions of different sets of channels for the scene.
+2. Annotationlist and annotationItem are used to render the annotation overlay on the scene
 
 ## Test cases
 For openseadragon viewer, here is the link for the [regression tests]( https://github.com/informatics-isi-edu/chaise/wiki/Viewer-regression-tests).
