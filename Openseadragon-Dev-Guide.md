@@ -18,3 +18,7 @@ The openseadragon viewer controls the actual values of the actions and showcase 
 
 ## Old Version
 The old version of openseadragon-viewer used the file [mview.html](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/mview.html) as the html file and [osd.viewer_multi.js](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/osd.viewer_multi.js) for initial load of openseadragon.
+
+##Test cases
+For openseadragon viewer, here is the link for the [regression tests]( https://github.com/informatics-isi-edu/chaise/wiki/Viewer-regression-tests).
+
