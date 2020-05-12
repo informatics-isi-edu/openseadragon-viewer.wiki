@@ -22,7 +22,8 @@ The old version of openseadragon-viewer used the file [mview.html](https://githu
 ## New Version
 ### General
 The openseadragon viewer entry point is `index.html`. The data is rendered via javascript.
-The [`app.js`](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/app.js) initializes the `toolbar` and `viewer`. 
+- The [`app.js`](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/app.js) initializes the `toolbar` and `viewer`. 
+- The [`config.js`](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/config.js) provides all the config to be used by the utils folder.
 ### Communication
 The viewer app in chaise and the osd viewer app communicates by posting messages with a `type`. 
 
@@ -35,8 +36,13 @@ and add a listener in the other one :
  window.addEventListener('message', function_to_handle_message);
 ```
  
-### Viewer
-The viewer app 
+### [Viewer folder](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer)
+- The `viewer.js` file is used:
+  - for loading the images based on the file type of image i.e. `czi`, `tiff`, `jpg` etc.
+  - setting up the initial values of each channel for the scene.
+  - position of the annotation in the scene
+  - osd specific actions like zoom in, zoom out, screenshot etc.
+
 ### Toolbar
 Each channel has different initial values and number of types(generated in viewer/channel)
 
