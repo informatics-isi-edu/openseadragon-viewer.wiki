@@ -7,7 +7,9 @@ This is a guide for people who develop Openseadragon-viewer app. It follows the 
 - [Old Version](#old-version)
 - [New Version](#new-version)
   * [General](#general)
-  * [Test Cases](#test-cases)
+  * [Communication](#communication)
+  * [Viewer Folder](#viewer-folder)
+  * [Toolbar](#toolbar)
 
 ## Overview
 OSD viewer app has two main components:
