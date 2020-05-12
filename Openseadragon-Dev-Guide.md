@@ -19,6 +19,27 @@ The openseadragon viewer controls the actual values of the actions and showcase 
 ## Old Version
 The old version of openseadragon-viewer used the file [mview.html](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/mview.html) as the html file and [osd.viewer_multi.js](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/osd.viewer_multi.js) for initial load of openseadragon.
 
-##Test cases
+## New Version
+### General
+The openseadragon viewer entry point is `index.html`. The data is rendered via javascript.
+The [`app.js`](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/js/app.js) initializes the `toolbar` and `viewer`. 
+### Communication
+The viewer app in chaise and the osd viewer app communicates by posting messages with a `type`. 
+
+From one app, we send the data :
+```javascript
+ window.parent.postMessage({messageType: type, content: data}, window.location.origin);
+```
+and add a listener in the other one : 
+```javascript
+ window.addEventListener('message', function_to_handle_message);
+```
+ 
+### Viewer
+The viewer app 
+### Toolbar
+Each channel has different initial values and number of types(generated in viewer/channel)
+
+## Test cases
 For openseadragon viewer, here is the link for the [regression tests]( https://github.com/informatics-isi-edu/chaise/wiki/Viewer-regression-tests).
 
