@@ -1,4 +1,4 @@
-This document is a work in progress. It's actively changed by developers of openseadragon-viewer. The purpose of this document to summarize the concepts that might not be straight forward in the code or the whole process of processing images. You can find more information in the following links:
+This document is a work in progress. It's actively changed by developers of openseadragon-viewer. The purpose of this document is to summarize the concepts that might not be straight forward in the code or the whole process of processing images. You can find more information in the following links:
 
 - [RBK image processing wiki](https://github.com/informatics-isi-edu/rbk-project/wiki/Image-Processing)
 
