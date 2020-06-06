@@ -1,4 +1,4 @@
-In this document, I will summarize all the assumptions that the code is making. I will also mention the changes that I think we should make to the code.
+In this document, we will summarize all the assumptions that the code is making. We will also mention the changes that we think we should make to the code.
 
 The chaise-orientated version of this doc can be found [here](https://github.com/informatics-isi-edu/chaise/wiki/Viewer-assumptions-and-refactoring-changes)
 
