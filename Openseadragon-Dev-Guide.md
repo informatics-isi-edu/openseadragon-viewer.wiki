@@ -2,15 +2,6 @@
 
 This is a guide for people who develop Openseadragon-viewer app.
 
-## Table of Contents
-- [Overview](#overview)
-- [Old Version](#old-version)
-- [New Version](#new-version)
-  * [General](#general)
-  * [Communication](#communication)
-  * [Viewer Folder](#viewer-folder)
-  * [Toolbar](#toolbar)
-
 ## Overview
 OSD viewer app has two main components:
 1. [Viewer app](https://github.com/informatics-isi-edu/chaise/tree/master/viewer) - the container app
@@ -50,6 +41,8 @@ and add a listener in the other one :
 
 #### Channel
  TODO
+
+The channel color mapping is done by using [`OpenSeadragonFiltering` third-party library](https://pages.nist.gov/OpenSeadragonFiltering/).
 
 
 ### Toolbar
