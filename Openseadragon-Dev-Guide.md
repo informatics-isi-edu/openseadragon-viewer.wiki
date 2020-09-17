@@ -44,6 +44,22 @@ and add a listener in the other one :
 
 The channel color mapping is done by using [`OpenSeadragonFiltering` third-party library](https://pages.nist.gov/OpenSeadragonFiltering/).
 
+### How Channels work
+
+While initializing the viewer app, the `loadImages` function is called which loads the image as well as the channel information. The image type is checked to add the channel information, i.e. the channels are added only if the image type is not `tiff`. To load the image some parameters are needed. These are stored in a variable called `options`.
+
+The channel information is obtained from `ImageProperties.xml`. This files contains various properties some of which are needed for creating the channel. All of these properties are stored in `option.tileSource`, and this variable is used to build the channel.
+
+<!-- should I add how a ImageProperties.xml looks, to give a better understanding ? If I do add it, then I can show which of properties are used and which are not-->
+
+When creating a new channel `option.tileSource` is passed as one of the parameters to the function. It is used to define the channel properties like  `name`, `rgb` and `opacity`. Based on the value of `rgb` the `hue` is set. If `rgb` is not defined then `name` is used to define it. Therefore it is necessary to have the proper `name` (channel name) passed through `ImageProperties.xml` or it could cause issues with the `hue`, issue like `hue` being un-defined and therefore not being displayed. The default value of `gamma` is set to 0.875, but it is changed if `name` is present in the list of channels that we are currently handling: `redColors`, `greenColors` and `blueColors`.
+
+<!-- height and width are also defined in the channels but are never used -->
+
+After all the channels are populated, the `updateChannelList` event is called which updates the channel values in `toolbar.controler.js`. The toolbar creates the UI for the showing the channels in the OSD, which includes the UI (sliders) for controlling the different parameters of the Channel like hue, contrast etc. When the slider is used to change one of these values, `changeOsdItemChannelSetting` event is fired which causes the values stored in the viewer to change and resetting the filter values.
+
+Once the channel objects are created, these are passed to `setItemChannel` which converts the channel data into filter data that is needed by `OpenSeadragonFiltering` (It the library responsible for handling these channels).
+
 
 ### Toolbar
 The toolbar folder handles:
