@@ -46,13 +46,40 @@ The channel color mapping is done by using [`OpenSeadragonFiltering` third-party
 
 ### How Channels work
 
-While initializing the viewer app, the `loadImages` function is called which loads the image as well as the channel information. The image type is checked to add the channel information, i.e. the channels are added only if the image type is not `tiff`. To load the image some parameters are needed. These are stored in a variable called `options`.
+While initializing the viewer app, the `loadImages` function is called which loads the image as well as the channel information. For each `url` we first check if has a `ImageProperties.xml` i.e. it is an `iif`. If it is then we create a then `tileSource` and `options` are created, which define the various properties of the image and channel. Else if the `url` has an `info.json` then that is used to creat the 	`tilesource`. 
 
 The channel information is obtained from `ImageProperties.xml`. This files contains various properties some of which are needed for creating the channel. All of these properties are stored in `option.tileSource`, and this variable is used to build the channel.
 
-<!-- should I add how a ImageProperties.xml looks, to give a better understanding ? If I do add it, then I can show which of properties are used and which are not-->
+This is what an `ImageProperties.xml` for a channel looks like.
 
-When creating a new channel `option.tileSource` is passed as one of the parameters to the function. It is used to define the channel properties like  `name`, `rgb` and `opacity`. Based on the value of `rgb` the `hue` is set. If `rgb` is not defined then `name` is used to define it. Therefore it is necessary to have the proper `name` (channel name) passed through `ImageProperties.xml` or it could cause issues with the `hue`, issue like `hue` being un-defined and therefore not being displayed. The default value of `gamma` is set to 0.875, but it is changed if `name` is present in the list of channels that we are currently handling: `redColors`, `greenColors` and `blueColors`.
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<IMAGE_PROPERTIES
+    width="70004"
+    height="22244"
+    meterScaleInPixels="3083629.230769"
+    numTiles="8076"
+    numImages="1"
+    version="2.0"
+    tileWidth="512"
+    tileHeight="512"
+    levelScale="2"
+    minLevel="0"
+    maxLevel="5"
+    channelName="Alexa Fluor 647"
+    channelDefaultAlpha="1.000000"
+    channelDefaultRGB="0.000000 0.000000 1.000000" 
+    minValue="0.0"
+    maxValue="1.0"
+    data="/var/www/html/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF647"
+/>
+```
+
+When creating a new channel `option.tileSource` is passed as one of the parameters to the function. It is used to define the channel properties like  `name`, `rgb` and `opacity`. Based on the value of `rgb` the `hue` is set. If `rgb` is not defined then `name` is used to define it. Therefore it is necessary to have the proper `name` (channel name) passed through `ImageProperties.xml` or it could cause issues with the `hue`, issue like `hue` being un-defined and therefore not being displayed. The default value of `gamma` is set to 0.875, but it is changed if `name` is present in the list of channels that we are currently handling:
+1. `Red`: Rhodamine, RFP, Alexa Fluor 555, Alexa Fluor 594, tdTomato, Alexa Fluor 633, Alexa Fluor 647
+2. `green`: FITC, Alexa 488, EGFP, Alexa Fluor 488
+3. `blue`: DAPI
+
 
 <!-- height and width are also defined in the channels but are never used -->
 
