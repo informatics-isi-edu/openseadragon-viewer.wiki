@@ -19,6 +19,17 @@ In the new pipeline,
 - We convert the files to TIFF dialect and store it in apache or hatrac server.
 - openseadragon uses `iiif` image server to display the image.
 
+## Channel filter and color
+
+In this section, we're going to explain some of the terms that should be known by developers. 
+
+- HSL: HSL stands for hue, saturation, and lightness. It's an alternative way of storing colors to "RGB" (red, green, blue), where
+  - Hue: is a degree on the color wheel from 0 to 360. 0 is red, 120 is green, 240 is blue.
+  - Saturation: a percentage value; 0% means a shade of gray and 100% is the full color.
+  - Lightness: a percentage; 0% is black, 100% is white. You shouldn't confuse this with the brightness. Brightness is used in HSB format, where the saturation definition is a bit different from the definition in HSL. Please refer to [this Wikipedia page](https://en.wikipedia.org/wiki/HSL_and_HSV) for more information.
+
+As you can see, the Hue is what can be generally conceived as the "color", where the other attributes will just change the density or colorfulness of the color. So in the channel code, we convert the given "RGB" color into "HSL" and only use the H part of it. The SL part should already be reflected in the given grayscale image and doesn't require an extra filter.
+
 ## vector-effect
 It is a SVG style property which defines how object are drawn. `vector-effect:non-scaling-stroke` is used when we want the objects to be drawn according to the host coordinate system, i.e. stroke-width of the object is not affected by transformations like zoom in and zoom out.
 
