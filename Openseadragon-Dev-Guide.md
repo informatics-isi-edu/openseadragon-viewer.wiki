@@ -87,7 +87,7 @@ After all the channels are populated, the `updateChannelList` event is called wh
 
 Once the channel objects are created, these are passed to `setItemChannel` which converts the channel data into filter data that is needed by `OpenSeadragonFiltering` (It the library responsible for handling these channels).
 
-When the `hue` (or any of the properties are changed) a message is passed from the `channel-item` to the viewer app with the updates values of the channels property. The `setItemChannel` is called to update these values in the viewer and the properties are set again with the new values.
+When the `hue` (or any of the properties) is changed, a message is passed from the `channel-item` to the viewer app with the updates values of the channels property. The `setItemChannel` is called to update these values in the viewer and the properties are set again with the new values.
 
 #### Property Description for ImageProperties.xml
 
