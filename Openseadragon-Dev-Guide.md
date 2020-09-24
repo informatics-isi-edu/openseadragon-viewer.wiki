@@ -36,19 +36,26 @@ and add a listener in the other one :
   - fix position of the annotation in the scene ([annotations folder](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer/annotation) is used to create the svg overlay)
   - osd specific actions like zoom in, zoom out, screenshot etc.
 
-#### Annotation
- TODO
-
-#### Channel
- TODO
-
-The channel color mapping is done by using [`OpenSeadragonFiltering` third-party library](https://pages.nist.gov/OpenSeadragonFiltering/).
-
 ### How Channels work
 
-While initializing the viewer app, the `loadImages` function is called which loads the image as well as the channel information. For each `url` we first check if has a `ImageProperties.xml` i.e. it is an `iif`. If it is then we create a then `tileSource` and `options` are created, which define the various properties of the image and channel. Else if the `url` has an `info.json` then that is used to creat the 	`tilesource`. 
+While initializing the viewer app, the `loadImages` function is called which loads the image as well as the channel information. 
+  - For `dzi` images: creates a `tileSource` object based on properties of `ImageProperties.xml`. Some properties are also used for modifying the channel and scale.
+  - For `iiif` images:  creates a `tileSource` by using the URL.
+  - For other images: crease a `tileSource` by specifying the type and using the URL.
 
-The channel information is obtained from `ImageProperties.xml`. This files contains various properties some of which are needed for creating the channel. All of these properties are stored in `option.tileSource`, and this variable is used to build the channel.
+When creating a new channel `tileSource` is passed as one of the parameters to the function. It is used to define the channel properties like  `name`, `rgb` and `opacity`. Based on the value of `rgb` the `hue` is set. If `rgb` is not defined then `name` is used to define it. Therefore it is necessary to have the proper `name` (channel name) passed through `ImageProperties.xml` or it could cause issues with the `hue`, issue like `hue` being un-defined and therefore not being displayed. The default value of `gamma` is set to 0.875, but it is changed if `name` is present in the list of channels that we are currently handling:
+1. `Red`: Rhodamine, RFP, Alexa Fluor 555, Alexa Fluor 594, tdTomato, Alexa Fluor 633, Alexa Fluor 647
+2. `green`: FITC, Alexa 488, EGFP, Alexa Fluor 488
+3. `blue`: DAPI
+
+After all the channels are populated, the `updateChannelList` event is called which updates the channel values in `toolbar.controler.js`. The toolbar creates the UI for showing the channels in the OSD, which includes the UI (sliders) for controlling the different parameters of the Channel like hue, contrast etc. When the slider is used to change one of these values, `changeOsdItemChannelSetting` event is fired which causes the values stored in the viewer to change and resetting the filter values.
+
+Once the channel objects are created, these are passed to `setItemChannel` which converts the channel data into filter data that is needed by `OpenSeadragonFiltering` (It the library responsible for handling these channels).
+
+When the `hue` (or any of the properties) is changed, a message is passed from the `channel-item` to the viewer app with the updated values of the channel's property. The `setItemChannel` is called to update these values in the viewer and the properties are set again with the new values.
+
+
+#### Property Description for ImageProperties.xml
 
 This is what an `ImageProperties.xml` for a channel looks like.
 
@@ -75,22 +82,6 @@ This is what an `ImageProperties.xml` for a channel looks like.
 />
 ```
 
-When creating a new channel `option.tileSource` is passed as one of the parameters to the function. It is used to define the channel properties like  `name`, `rgb` and `opacity`. Based on the value of `rgb` the `hue` is set. If `rgb` is not defined then `name` is used to define it. Therefore it is necessary to have the proper `name` (channel name) passed through `ImageProperties.xml` or it could cause issues with the `hue`, issue like `hue` being un-defined and therefore not being displayed. The default value of `gamma` is set to 0.875, but it is changed if `name` is present in the list of channels that we are currently handling:
-1. `Red`: Rhodamine, RFP, Alexa Fluor 555, Alexa Fluor 594, tdTomato, Alexa Fluor 633, Alexa Fluor 647
-2. `green`: FITC, Alexa 488, EGFP, Alexa Fluor 488
-3. `blue`: DAPI
-
-
-<!-- height and width are also defined in the channels but are never used -->
-
-After all the channels are populated, the `updateChannelList` event is called which updates the channel values in `toolbar.controler.js`. The toolbar creates the UI for the showing the channels in the OSD, which includes the UI (sliders) for controlling the different parameters of the Channel like hue, contrast etc. When the slider is used to change one of these values, `changeOsdItemChannelSetting` event is fired which causes the values stored in the viewer to change and resetting the filter values.
-
-Once the channel objects are created, these are passed to `setItemChannel` which converts the channel data into filter data that is needed by `OpenSeadragonFiltering` (It the library responsible for handling these channels).
-
-When the `hue` (or any of the properties) is changed, a message is passed from the `channel-item` to the viewer app with the updates values of the channels property. The `setItemChannel` is called to update these values in the viewer and the properties are set again with the new values.
-
-#### Property Description for ImageProperties.xml
-
 1. `width`: it is passed to the channel, & it defines the width for the image in viewport coordinates for OSD
 2. `height`: it is passed to the channel, & it defines the height for the image in viewport coordinates for OSD
 3. `meterScaleInPixels`: used to define the viewer meterScaleInPixels value
@@ -101,10 +92,13 @@ When the `hue` (or any of the properties) is changed, a message is passed from t
 8. `format`: used in getTileUrl
 
 ##### NOTE:
-`tileWidth` & `tileHeight` when commented out cause an error, so this means that they are used, whereas commenting `dir`/`data`, `minValue`, `maxValue` out, did not cause any error. More research need to be done to find out how tileWidth & tileHeight are being used by the `OSD`.
+- `tileWidth` & `tileHeight` when commented out cause an error, so this means that they are used, whereas commenting `dir`/`data`, `minValue`, `maxValue` out, did not cause any error. More research needs to be done to find out how tileWidth & tileHeight are being used by the `OSD`.
 
-`data` is the location based on file system on the server, which is why the image can be displayed without an error, even if this tag is removed. 'imgPath' tells us about where to get the image from.
+- `data` is the location based on the file system on the server and it's not used by OSD viewer. OSD viewer assumes that the images are stored in the same folder as the `ImageProperties.xml` file. So if the given path for `ImageProperties.xml` is `/some/path/to/ImageProperties.xml`, we're going to look fro the images under `/some/path/to/` folder.
 
+#### How channel filters are applied
+
+OSD viewer uses [OpenSeadragonFiltering](https://github.com/usnistgov/OpenSeadragonFiltering) third-party library for applying the "contrast", "brightness", "gamma", and "hue" filters. There are some other available filters in this library that we can use.
 
 ### Toolbar
 The toolbar folder handles:
