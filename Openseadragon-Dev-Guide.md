@@ -98,7 +98,18 @@ This is what an `ImageProperties.xml` for a channel looks like.
 
 #### How channel filters are applied
 
-OSD viewer uses [OpenSeadragonFiltering](https://github.com/usnistgov/OpenSeadragonFiltering) third-party library for applying the "contrast", "brightness", "gamma", and "hue" filters. There are some other available filters in this library that we can use.
+OSD viewer uses [OpenSeadragonFiltering](https://github.com/usnistgov/OpenSeadragonFiltering) third-party library for applying filters. These are the available filters in this library:
+- Brightness (used): Shifts the intensity of the pixels by the specified adjustment (between -255 and 255). Adds the given number to the RGB color value of each pixel.
+- Contrast (used): Multiply the RGB color value of each pixel with the given number.
+- Convolution: Apply a [convolution kernel](https://en.wikipedia.org/wiki/Kernel_%28image_processing%29#Convolution).
+- Gamma (used): Please refer to [this wiki page for more info](https://en.wikipedia.org/wiki/Gamma_correction#Explanation).
+- Greyscale: Turns the image into a greyscale by using the average value of Red, Green, and Blue for all of them.
+- Hue (used): Changes the Hue angle of each pixel.
+- Invert: Inverse the R, G, and B values (255 - value).
+- Morphological operations: Erosion and dilation over a square kernel are supported by the generic [morphological operation](https://en.wikipedia.org/wiki/Mathematical_morphology) filter.
+  - [Erosion](https://en.wikipedia.org/wiki/Erosion_%28morphology%29): The erosion operation usually uses a structuring element for probing and reducing the shapes contained in the input image.
+  - [Dilation](https://en.wikipedia.org/wiki/Dilation_%28morphology%29): The dilation operation usually uses a structuring element for probing and expanding the shapes contained in the input image.
+- Thresholding: Set all pixels equal or above the specified threshold to white and the others to black. For colored images, the average of the 3 channels is compared to the threshold. The specified threshold must be between 0 and 255.
 
 ### Toolbar
 The toolbar folder handles:
