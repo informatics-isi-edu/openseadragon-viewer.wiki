@@ -89,6 +89,22 @@ Once the channel objects are created, these are passed to `setItemChannel` which
 
 When the `hue` (or any of the properties are changed) a message is passed from the `channel-item` to the viewer app with the updates values of the channels property. The `setItemChannel` is called to update these values in the viewer and the properties are set again with the new values.
 
+#### Property Description for ImageProperties.xml
+
+1. `width`: it is passed to the channel, & it defines the width for the image in viewport coordinates for OSD
+2. `height`: it is passed to the channel, & it defines the height for the image in viewport coordinates for OSD
+3. `meterScaleInPixels`: used to define the viewer meterScaleInPixels value
+4. `channelDefaultAlpha` -> `channelAlpha` = the opacity of the channel
+5. `channelDefaultRGB` -> `channelRGB` = the rgb value of the channel
+6. `getTileUrl`: this function makes sure that the OSD views the tilesource object passed to the function as a custom tileSourse.
+7. `maxLevel`: this value is used by buildTileSource to override the getLevelScale of OSD.
+8. `format`: used in getTileUrl
+
+##### NOTE:
+`tileWidth` & `tileHeight` when commented out cause an error, so this means that they are used, whereas commenting `dir`/`data`, `minValue`, `maxValue` out, did not cause any error. More research need to be done to find out how tileWidth & tileHeight are being used by the `OSD`.
+
+`data` is the location based on file system on the server, which is why the image can be displayed without an error, even if this tag is removed. 'imgPath' tells us about where to get the image from.
+
 
 ### Toolbar
 The toolbar folder handles:
