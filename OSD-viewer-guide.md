@@ -78,15 +78,27 @@ https://dev.rebuildingakidney.org/iiif/2/https%3A%2F%2Fimaging-dev.gudmap.org%2F
 
 ### How OSD viewer supports IIIF
 
-OSD viewer passes the "Image information request URL" (the one with `info.json`) to OSD. Then OSD creates a URL to get the actual tiles based on the displayed region and zoom level. The following is an example of URL that OSD generated:
+OSD viewer passes the "Image information request URL" (the one with `info.json`) to OSD. Then OSD creates a URL to get the actual tiles based on the displayed region and zoom level. Internally OSD is creating tiles based on their `level`, `x`, and `y` (the same as DZI images.) But for requesting the IIIF image, as described previously, we need other information. So OSD is translating these three attributes of each tile, to a proper IIIF request. For example, let's assume we're looking at an image with the following properties:
+```
+{
+  "height": 42243,
+  "width": 36150,
+  "tileSize": 512
+}
+```
+(maximum level would be 9)
+
+The request for getting the upper left tile when the image is all the way zoomed in would be
 
 ```
-https://deriva-imaging.isi.edu:8183/iiif/2/https%3A%2F%2Fimaging-dev.gudmap.org%2Fcompression%2F16-2GHG%2F50%2F1024%2Fome_tiff%2F20160608-hKD15wWT_-CDL-0-01-000-s0-z0-c1.ome.tif/0,0,32768,32768/1024,/0/default.jpg
+level= 9, x=0, y=0
 ```
 
-- `scheme`, `server`, `prefix`, and `identifier` are all based on the given `info.json`
-- `0,0,32768,32768` specifies the visible region (_x, y, w, h_).
-- `1024,` is the requested size. It's determined by OSD based on the zoom level. _w,_ format is used to only specify the width of the extracted region. The extracted region should be scaled so that the width of the returned image is exactly equal to w. The value of w must not be greater than the width of the extracted region.
+Which would translate to
+
+```
+https://image-server.com/iiif/2/image-identifiter/0,0,512,512/512,/0/default.jpg
+```
 
 ## Channel filter and color
 
