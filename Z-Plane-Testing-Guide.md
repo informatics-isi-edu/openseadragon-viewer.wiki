@@ -36,3 +36,7 @@
 7. When the number of z planes retrieved from the server are less than the page size, all the z planes, in this case, should be left aligned in the z-plane container. In all other cases (i.e. the number of z planes retrieved from the server are equal to the page size) they should be center aligned.
 
    https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
+
+8. Change channel setting. Now change the z-plane by selecting a different one. The channel settings should carry forward.
+
+   https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
