@@ -28,6 +28,19 @@ and add a listener in the other one :
 ```javascript
  window.addEventListener('message', function_to_handle_message);
 ```
+
+### Communication b/w different components
+
+`dispatchEvent` function is used throughout the viewer app to pass message between different components. This function normally has 2 parameters:
+1. type: this determines which function to call
+2. data: the data which is passed along with the function being called
+
+Eg.
+```
+dispatchEvent("toggleDrawingTool", data)
+```
+
+[This](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/e346e10d4d6d992c86fa146bf1c1b63263f8b48e/js/viewer/viewer.js#L478) function call is used to toggle the drawing toolbar in OSD viewer. The data here has a value stroke which determines the color of the new annotation that will be drawn.
  
 ### [Viewer folder](https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/js/viewer)
 `viewer.js` contains most of the functionalities of OSD viewer. It will,
